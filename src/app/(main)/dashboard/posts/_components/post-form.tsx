@@ -165,7 +165,14 @@ export function PostFormDialog({ open, onOpenChange, post }: PostFormDialogProps
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-2">
             <Label>Title</Label>
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+            <Input
+              value={title}
+              onChange={(e) => {
+                const next = e.target.value;
+                setTitle(next);
+                setValue("title", next, { shouldValidate: true, shouldDirty: true });
+              }}
+            />
             {errors.title && <p className="text-destructive text-sm">{errors.title.message}</p>}
           </div>
 
